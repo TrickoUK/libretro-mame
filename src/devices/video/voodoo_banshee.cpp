@@ -462,9 +462,6 @@ void voodoo_banshee_device::device_start()
 	// initialize the second cmdfifo
 	m_cmdfifo2.init(m_fbram, m_fbmask + 1);
 
-	// LFB stride defaualts to 11 on Banshee and later
-	m_lfb_stride = 11;
-
 	// 512-entry CLUT on Banshee and later
 	for (int pen = 0; pen < 512; pen++)
 		m_clut[pen] = rgb_t(pen, pen, pen);
@@ -474,6 +471,7 @@ void voodoo_banshee_device::device_start()
 	m_io_regs.write(banshee_io_regs::pciInit0, 0x01800040);
 	m_io_regs.write(banshee_io_regs::sipMonitor, 0x40000000);
 	m_io_regs.write(banshee_io_regs::lfbMemoryConfig, 0x000a2200);
+	recompute_lfb_config();
 	u32 dram0 = 0x00579d29;
 	// HACK: VMI_DATA_6 / VMI_DATA_5 strapping pins
 	if (m_fbmem_in_mb == 16)
@@ -848,8 +846,7 @@ void voodoo_banshee_device::internal_io_w(offs_t offset, u32 data, u32 mem_mask)
 
 		// lfbMemoryConfig affects LFB reads
 		case banshee_io_regs::lfbMemoryConfig:
-			m_lfb_base = BIT(newval, 0, 13) << (12-2);
-			m_lfb_stride = BIT(newval, 13, 3) + 9;
+			recompute_lfb_config();
 			break;
 
 		// VGA is special and byte-wise
@@ -1479,6 +1476,23 @@ u32 voodoo_banshee_device::reg_overbuffer_w(u32 chipmask, u32 regnum, u32 data)
 void voodoo_banshee_device::rotate_buffers()
 {
 	m_rgboffs[0] = m_reg.read(voodoo_regs::reg_leftOverlayBuf) & m_fbmask & ~0x0f;
+}
+
+
+//-------------------------------------------------
+//  recompute_lfb_config -- decode the tile
+//  aperture from lfbMemoryConfig
+//-------------------------------------------------
+
+void voodoo_banshee_device::recompute_lfb_config()
+{
+	u32 const config = m_io_regs.read(banshee_io_regs::lfbMemoryConfig);
+
+	// first tile page, in 4 KB pages; the LFB handlers work in 32-bit words
+	m_lfb_base = BIT(config, 0, 13) << (12-2);
+
+	// tile stride, 1 KB << n; m_lfb_stride is log2 of a row in 16-bit pixels
+	m_lfb_stride = BIT(config, 13, 3) + 9;
 }
 
 

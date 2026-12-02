@@ -633,6 +633,7 @@ ice/lethalj.cpp
 ice/skimaxx.cpp
 ice/vp101.cpp
 ice/vp50.cpp
+igs/igs001_002.cpp  // [HELPER]
 igs/igs003.cpp  // [HELPER]
 igs/igs011.cpp
 igs/igs011_video.cpp  // [HELPER]

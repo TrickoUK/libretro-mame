@@ -1615,6 +1615,7 @@ cclimbr2a
 cclimbroper
 cclimbrrod
 cclownz
+ccshinch
 cdibios
 cdiscon1
 cdracula
