@@ -1340,6 +1340,7 @@ bsharkjjs
 bsharku
 bsharkuo
 bsktball
+bsl
 bsplash
 bssoccer
 bssoccera
@@ -1835,6 +1836,7 @@ cmissnx
 cmltgame
 cmmb103
 cmmb162
+cmx
 cndypuzl
 cnebula
 cnightst
@@ -4840,6 +4842,7 @@ hotd2p
 hotd3
 hotd4
 hotd4a
+hotdau
 hotdex
 hotdo
 hotdogst
@@ -9253,6 +9256,7 @@ senkoo
 senkosp
 senkyu
 senkyua
+sentessd
 sentetst
 servicet
 sexappl

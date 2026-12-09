@@ -199,9 +199,9 @@ atari/harddriv_v.cpp  // [HELPER]
 atari/irobot.cpp
 atari/irobot_m.cpp  // [HELPER]
 atari/irobot_v.cpp  // [HELPER]
-atari/jag_blitter.cpp  // [HELPER]
 atari/jaguar.cpp  // [MIXED]
 atari/jaguar_a.cpp  // [HELPER]
+atari/jaguar_butch.cpp  // [HELPER]
 atari/jaguar_v.cpp  // [HELPER]
 atari/jedi.cpp
 atari/klax.cpp
@@ -2117,6 +2117,7 @@ williams/midtunit_m.cpp  // [HELPER]
 williams/midtunit_v.cpp  // [HELPER]
 williams/midvunit.cpp
 williams/midvunit_v.cpp  // [HELPER]
+williams/midway_shifter.cpp  // [HELPER]
 williams/midwayic.cpp  // [HELPER]
 williams/midwunit.cpp
 williams/midwunit_m.cpp  // [HELPER]
@@ -2845,6 +2846,7 @@ zaccaria/zaccaria_a.cpp  // [HELPER]
 -jpcoin
 -jpcoin2
 -jpjcoin
+-jumboch2
 -jumpbean
 -jumpjoey
 -jumpjoeyu
